@@ -1,7 +1,10 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using UnityEngine.Serialization;
 
 public class GameManager : MonoBehaviour
 {
@@ -9,11 +12,16 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Text timeText;
     [SerializeField] GameObject pausePanel;
-    [SerializeField] GameObject gameOverText;
+    [FormerlySerializedAs("gameOverText")]
+    [SerializeField] GameObject gameOverPanel;
+    [SerializeField] TMP_Text survivalTimeText;
+    [SerializeField] Button gameOverRestartButton;
 
 
     float gameTime = 0f;
     bool isPaused = false;
+    bool isGameOver;
+    bool isLeavingBattle;
 
 
     void Awake()
@@ -31,7 +39,16 @@ public class GameManager : MonoBehaviour
     void Start()
     {
         pausePanel.SetActive(false);
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(false);
         isPaused = false;
+        Time.timeScale = 1f;
+    }
+
+    void OnDestroy()
+    {
+        if (Instance == this)
+            Instance = null;
     }
 
     void Update()
@@ -42,7 +59,7 @@ public class GameManager : MonoBehaviour
 
     void UpdateTimeText()
     {
-        if(isPaused) return; // 일시정지일 때는 멈추기
+        if (Time.timeScale == 0f) return;
 
         gameTime += Time.deltaTime;
 
@@ -52,6 +69,9 @@ public class GameManager : MonoBehaviour
     // 버튼에 연결할 함수
     public void ClickPauseButton()
     {
+        if (isGameOver || isLeavingBattle || (!isPaused && Time.timeScale == 0f))
+            return;
+
         if(isPaused)
         {
             ResumeGame();
@@ -79,7 +99,7 @@ public class GameManager : MonoBehaviour
     // 키보드 입력 처리
     void ClickKeyboard()
     {
-        if (Keyboard.current.escapeKey.wasPressedThisFrame && Keyboard.current != null)
+        if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
         {
             ClickPauseButton();
         }
@@ -87,19 +107,47 @@ public class GameManager : MonoBehaviour
 
     public void GameOver()
     {
-        gameOverText.SetActive(true);
-        Time.timeScale = 0f; // 게임 오버 시 게임 일시정지
+        if (isGameOver || isLeavingBattle)
+            return;
+
+        isGameOver = true;
+        Time.timeScale = 0f;
+        pausePanel.SetActive(false);
+
+        if (survivalTimeText != null)
+        {
+            int seconds = Mathf.FloorToInt(gameTime);
+            survivalTimeText.text = $"{seconds / 60:00}:{seconds % 60:00}";
+        }
+
+        if (gameOverPanel != null)
+            gameOverPanel.SetActive(true);
+
+        if (gameOverRestartButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(gameOverRestartButton.gameObject);
     }
 
     public void RestartGame()
     {
-        Time.timeScale = 1f; // 게임 재시작 시 시간 스케일을 원래대로
-        // UnityEngine.SceneManagement.SceneManager.LoadScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name);
+        if (isLeavingBattle)
+            return;
+
+        isLeavingBattle = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()
     {
+        if (isLeavingBattle)
+            return;
+
+        isLeavingBattle = true;
+#if UNITY_EDITOR
+        StageSession.SelectedStage = null;
+        Time.timeScale = 1f;
+        UnityEditor.EditorApplication.ExitPlaymode();
+#else
         Application.Quit();
+#endif
     }
 }
