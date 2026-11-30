@@ -7,6 +7,7 @@ public class StageSpawner : MonoBehaviour
     [SerializeField] ObjectPoolingManager poolManager;
     [SerializeField] Transform[] spawnPoints;
 
+    public int TotalEnemies { get; private set; }
     public int RemainingEnemies {get; private set;}
     public bool isSpawningFinished { get; private set; }
 
@@ -35,6 +36,8 @@ public class StageSpawner : MonoBehaviour
             RemainingEnemies += rule.count;
             runningSpawnRoutines++;
         }
+
+        TotalEnemies = RemainingEnemies;
 
         if(runningSpawnRoutines == 0)
         {

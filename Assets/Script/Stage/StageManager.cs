@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.SceneManagement;
@@ -12,7 +13,9 @@ public class StageManager : MonoBehaviour
     [Header("UI")]
     [SerializeField] GameObject clearPanel;
     [SerializeField] Text remainingEnemiesText;
-    [SerializeField] Text clearGoldText;
+    [SerializeField] TMP_Text clearStageNameText;
+    [SerializeField] TMP_Text clearEnemyCountText;
+    [SerializeField] TMP_Text clearGoldText;
 
     private StageData currentStage;
     private bool isCleared;
@@ -84,8 +87,14 @@ public class StageManager : MonoBehaviour
 
         GameProgress.AddGold(currentStage.rewardGold);
 
+        if (clearStageNameText != null)
+            clearStageNameText.text = currentStage.stageName;
+
+        if (clearEnemyCountText != null)
+            clearEnemyCountText.text = $"{stageSpawner.TotalEnemies}마리";
+
         if(clearGoldText != null)
-            clearGoldText.text = $"+{currentStage.rewardGold} G";
+            clearGoldText.text = $"+{currentStage.rewardGold:N0} G";
 
         if(clearPanel != null)
             clearPanel.SetActive(true);
