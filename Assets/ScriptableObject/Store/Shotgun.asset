@@ -16,9 +16,11 @@ MonoBehaviour:
   upgradeName: "\uC0F7\uAC74"
   description: "\uD55C \uBC88\uC5D0 \uC0B0\uD0C4 5\uBC1C\uC744 \uBD80\uCC44\uAF34\uB85C \uBC1C\uC0AC\uD569\uB2C8\uB2E4. \uC0AC\uAC70\uB9AC\uAC00 \uC9E7\uC9C0\uB9CC \uAC00\uAE4C\uC6B4 \uC801\uC5D0\uAC8C \uAC15\uD569\uB2C8\uB2E4."
   type: 0
+  targetWeapon: {fileID: 0}
   increasePerLevel: 1
   cost: 250
   weaponSprite: {fileID: 8825122022161924940, guid: 2cf78f57b0635a94580036bcaef90520, type: 3}
+  shotSound: {fileID: 8300000, guid: fda115ae8804a9046b686483a59339e0, type: 3}
   muzzleOffset: {x: 0.68, y: 0.03}
   projectilesPerShot: 5
   volleySpread: 52

@@ -100,6 +100,8 @@ public class Gun : MonoBehaviour
             bulletScript.SetExplosion(playerStats.ExplosionDamage, ObjPoolManager);
             if (equippedWeapon != null)
                 bulletScript.SetTravelDistance(equippedWeapon.ProjectileRange);
+            if (i == 0)
+                GameAudio.PlayGunshot(equippedWeapon != null ? equippedWeapon.ShotSound : null);
         }
     }
 }

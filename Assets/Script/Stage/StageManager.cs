@@ -100,6 +100,7 @@ public class StageManager : MonoBehaviour
             clearPanel.SetActive(true);
 
         Time.timeScale = 0f;
+        GameAudio.PlayStageClear();
 
         Debug.Log("스테이지 클리어!");
     }

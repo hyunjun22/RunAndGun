@@ -106,6 +106,7 @@ public abstract class Enemy : MonoBehaviour
 
     protected virtual void Die()
     {
+        GameAudio.PlayEnemyDeath();
         Died?.Invoke(this);
 
         gameObject.SetActive(false);

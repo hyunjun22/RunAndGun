@@ -5,6 +5,7 @@ public sealed class WeaponUpgradeData : StoreUpgradeData
 {
     [Header("Weapon")]
     [SerializeField] Sprite weaponSprite;
+    [SerializeField] AudioClip shotSound;
     [SerializeField] Vector2 muzzleOffset;
     [SerializeField, Min(1)] int projectilesPerShot = 1;
     [SerializeField, Range(0f, 180f)] float volleySpread;
@@ -15,6 +16,7 @@ public sealed class WeaponUpgradeData : StoreUpgradeData
     [SerializeField, Min(.1f)] float projectileRange = 20f;
 
     public Sprite WeaponSprite => weaponSprite;
+    public AudioClip ShotSound => shotSound;
     public Vector2 MuzzleOffset => muzzleOffset;
     public int ProjectilesPerShot => projectilesPerShot;
     public float VolleySpread => volleySpread;

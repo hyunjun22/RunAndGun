@@ -94,7 +94,10 @@ public class Player : MonoBehaviour
         if (isInvincible)
             return;
 
+        float previousHealth = playerStats.CurrentHealth;
         playerStats.TakeDamage(damage);
+        if (playerStats.CurrentHealth < previousHealth)
+            GameAudio.PlayPlayerHit();
         UpdateHPSlider();
 
         StartCoroutine(HitEffect());

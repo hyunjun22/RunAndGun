@@ -70,7 +70,11 @@ public class StoreUI : MonoBehaviour
     public void PurchaseSelectedUpgrade()
     {
         if (selectedUpgrade == null || descriptionPanel == null || !descriptionPanel.activeInHierarchy) return;
-        GameProgress.BuyUpgrade(selectedUpgrade);
+        var upgrade = selectedUpgrade;
+        int previousLevel = GameProgress.GetUpgradeLevel(upgrade.Id);
+        if (GameProgress.BuyUpgrade(upgrade) && upgrade.Type != UpgradeType.MoveSpeed &&
+            GameProgress.GetUpgradeLevel(upgrade.Id) > previousLevel)
+            GameAudio.PlayWeaponUpgrade();
         RefreshDescription();
     }
 
