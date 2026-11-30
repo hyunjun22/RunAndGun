@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85e0b23ad6d83fc4a91264b0ae5deccb, type: 3}
+  m_Name: Uzi
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeData
+  id: store.weapon.uzi
+  upgradeName: Uzi
+  description: "\uBE60\uB978 \uD0C4\uC18D\uC73C\uB85C \uC5F0\uC0AC\uD569\uB2C8\uB2E4. \uD0C4\uC774 \uC870\uC900 \uBC29\uD5A5 \uC8FC\uBCC0\uC758 \uBD80\uCC44\uAF34 \uBC94\uC704\uC5D0\uC11C \uD769\uC5B4\uC9D1\uB2C8\uB2E4."
+  type: 0
+  increasePerLevel: 1
+  cost: 300
+  weaponSprite: {fileID: 5078571941511904173, guid: 2cf78f57b0635a94580036bcaef90520, type: 3}
+  muzzleOffset: {x: 0.43, y: 0.096}
+  projectilesPerShot: 1
+  volleySpread: 15
+  aimSpread: 32
+  attackRateMultiplier: 4.5
+  projectileSpeedMultiplier: 1.8
+  projectileDamageMultiplier: 0.4
+  projectileRange: 16

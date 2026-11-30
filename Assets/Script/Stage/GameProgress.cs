@@ -6,6 +6,7 @@ using UnityEngine;
 public static class GameProgress
 {
     public static int Gold { get; private set; }
+    public static string EquippedWeaponId { get; private set; } = string.Empty;
     public static event Action<int> GoldChanged;
     public static event Action SaveStarted;
     public static event Action<bool> SaveFinished;
@@ -21,6 +22,7 @@ public static class GameProgress
     static void ResetSession()
     {
         Gold = 0;
+        EquippedWeaponId = string.Empty;
         upgradeLevels.Clear();
         statBonuses.Clear();
         GoldChanged = null;
@@ -59,8 +61,40 @@ public static class GameProgress
 
     public static bool BuyUpgrade(StoreUpgradeData data)
     {
-        return data != null && data.IsValid &&
-            TryBuyUpgrade(data.Id, data.Cost, data.Type, data.IncreasePerLevel);
+        if (data == null || !data.IsValid)
+            return false;
+
+        return data is WeaponUpgradeData weapon
+            ? BuyOrEquipWeapon(weapon)
+            : TryBuyUpgrade(data.Id, data.Cost, data.Type, data.IncreasePerLevel);
+    }
+
+    static bool BuyOrEquipWeapon(WeaponUpgradeData weapon)
+    {
+        if (EquippedWeaponId == weapon.Id)
+            return false;
+
+        if (GetUpgradeLevel(weapon.Id) == 0)
+        {
+            if (Gold < weapon.Cost)
+                return false;
+
+            Gold -= weapon.Cost;
+            upgradeLevels[weapon.Id] = 1;
+        }
+
+        EquippedWeaponId = weapon.Id;
+        SaveAndNotify();
+        return true;
+    }
+
+    public static void EquipDefaultWeapon()
+    {
+        if (string.IsNullOrEmpty(EquippedWeaponId))
+            return;
+
+        EquippedWeaponId = string.Empty;
+        SaveAndNotify();
     }
 
     static bool TryBuyUpgrade(string id, int cost, UpgradeType? type, float increase)
@@ -90,7 +124,12 @@ public static class GameProgress
 
     public static bool Save()
     {
-        var snapshot = new ProgressSaveData { version = ProgressSaveData.CurrentVersion, gold = Gold };
+        var snapshot = new ProgressSaveData
+        {
+            version = ProgressSaveData.CurrentVersion,
+            gold = Gold,
+            equippedWeaponId = EquippedWeaponId
+        };
         foreach (var (id, level) in upgradeLevels)
             snapshot.upgrades.Add(new SavedUpgrade { id = id, level = level });
         foreach (var (type, amount) in statBonuses)
@@ -145,6 +184,9 @@ public static class GameProgress
         }
 
         Gold = snapshot.gold;
+        EquippedWeaponId = !string.IsNullOrEmpty(snapshot.equippedWeaponId) && loadedLevels.ContainsKey(snapshot.equippedWeaponId)
+            ? snapshot.equippedWeaponId
+            : string.Empty;
         upgradeLevels = loadedLevels;
         statBonuses = loadedBonuses;
         return true;

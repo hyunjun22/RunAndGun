@@ -8,6 +8,7 @@ public class Bullet : MonoBehaviour
     [SerializeField, Min(0.1f)] float explosionRadius = 1.5f;
 
     Vector3 startPosition;
+    float travelDistance;
     int remainingPierces;
     float explosionDamage;
     ObjectPoolingManager poolManager;
@@ -18,6 +19,7 @@ public class Bullet : MonoBehaviour
     void OnEnable()
     {
         startPosition = transform.position;
+        travelDistance = maxDistance;
         remainingPierces = 0;
         hitEnemies.Clear();
         explosionDamage = 0f;
@@ -30,6 +32,11 @@ public class Bullet : MonoBehaviour
     public void SetDamage(float damage)
     {
         this.damage = damage;
+    }
+
+    public void SetTravelDistance(float distance)
+    {
+        travelDistance = distance;
     }
 
     public void SetPierceCount(int count)
@@ -67,7 +74,7 @@ public class Bullet : MonoBehaviour
         float distance = Vector3.Distance(startPosition, transform.position);
 
         // MaxDistance를 초과하면 비활성화
-        if (distance >= maxDistance)
+        if (distance >= travelDistance)
         {
             gameObject.SetActive(false);
         }

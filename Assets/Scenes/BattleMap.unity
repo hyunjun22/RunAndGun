@@ -64023,6 +64023,9 @@ MonoBehaviour:
   playerStats: {fileID: 1118471704}
   angleBetweenBullets: 15
   maxSpreadAngle: 90
+  weaponUpgrades:
+  - {fileID: 11400000, guid: 12eba2383a24a524d99298563b60722c, type: 2}
+  - {fileID: 11400000, guid: a5a77601567177048b948726ddb27eed, type: 2}
 --- !u!1 &1565073603
 GameObject:
   m_ObjectHideFlags: 0

@@ -13,11 +13,25 @@ public class StoreUI : MonoBehaviour
     [SerializeField] UnityEngine.UI.Text spentGoldText;
 
     StoreUpgradeData selectedUpgrade;
+    UnityEngine.UI.Text buttonText;
+    string upgradeButtonLabel;
+    UnityEngine.UI.Text recentStateHeading;
+    string statHeading;
 
     void Awake()
     {
-        if (upgradeButton != null) upgradeButton.onClick.AddListener(PurchaseSelectedUpgrade);
+        if (upgradeButton != null)
+        {
+            buttonText = upgradeButton.GetComponentInChildren<UnityEngine.UI.Text>(true);
+            upgradeButtonLabel = buttonText != null ? buttonText.text : string.Empty;
+            upgradeButton.onClick.AddListener(PurchaseSelectedUpgrade);
+        }
         if (cancelButton != null) cancelButton.onClick.AddListener(CloseDescription);
+        if (recentStateText != null && recentStateText.transform.childCount > 0)
+        {
+            recentStateHeading = recentStateText.transform.GetChild(0).GetComponent<UnityEngine.UI.Text>();
+            if (recentStateHeading != null) statHeading = recentStateHeading.text;
+        }
     }
 
     void OnEnable()
@@ -60,17 +74,46 @@ public class StoreUI : MonoBehaviour
         RefreshDescription();
     }
 
+    public void EquipDefaultWeapon()
+    {
+        GameProgress.EquipDefaultWeapon();
+        CloseDescription();
+    }
+
     void OnGoldChanged(int amount) { RefreshDescription(); }
 
     void RefreshDescription()
     {
         if (selectedUpgrade == null || baseStats == null) return;
-        float current = baseStats.GetStat(selectedUpgrade.Type) + GameProgress.GetStatBonus(selectedUpgrade.Type);
         nameText.text = selectedUpgrade.UpgradeName;
         descriptionText.text = selectedUpgrade.Description;
+
+        if (selectedUpgrade is WeaponUpgradeData weapon)
+        {
+            RefreshWeaponDescription(weapon);
+            return;
+        }
+
+        if (recentStateHeading != null) recentStateHeading.text = statHeading;
+        upgradeStateText.gameObject.SetActive(true);
+        float current = baseStats.GetStat(selectedUpgrade.Type) + GameProgress.GetStatBonus(selectedUpgrade.Type);
         recentStateText.text = current.ToString("0.##");
         upgradeStateText.text = (current + selectedUpgrade.IncreasePerLevel).ToString("0.##");
         spentGoldText.text = $"{selectedUpgrade.Cost:N0} G";
+        if (buttonText != null) buttonText.text = upgradeButtonLabel;
         upgradeButton.interactable = selectedUpgrade.IsValid && GameProgress.Gold >= selectedUpgrade.Cost;
+    }
+
+    void RefreshWeaponDescription(WeaponUpgradeData weapon)
+    {
+        bool equipped = GameProgress.EquippedWeaponId == weapon.Id;
+        bool owned = GameProgress.GetUpgradeLevel(weapon.Id) > 0;
+        if (recentStateHeading != null) recentStateHeading.text = "보유 상태";
+        recentStateText.text = equipped ? "장착 중" : owned ? "보유 중" : "미보유";
+        upgradeStateText.gameObject.SetActive(false);
+        spentGoldText.text = owned ? string.Empty : $"{weapon.Cost:N0} G";
+        if (buttonText != null)
+            buttonText.text = equipped ? "장착 중" : owned ? "장착" : "구매 후 장착";
+        upgradeButton.interactable = !equipped && (owned || GameProgress.Gold >= weapon.Cost);
     }
 }

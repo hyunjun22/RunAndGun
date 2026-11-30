@@ -10,6 +10,7 @@ internal sealed class ProgressSaveData
 
     public int version;
     public int gold;
+    public string equippedWeaponId;
     public List<SavedUpgrade> upgrades = new();
     public List<SavedStatBonus> statBonuses = new();
 }

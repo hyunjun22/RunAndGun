@@ -159,8 +159,9 @@ public class Player : MonoBehaviour
 
     void SetStateUI()
     {
-        damageText.text = playerStats.Damage.ToString();
-        attackSpeedText.text = playerStats.AttackSpeed.ToString("F2");
+        var gun = GetComponentInChildren<Gun>();
+        damageText.text = (gun != null ? gun.ProjectileDamage : playerStats.Damage).ToString("0.##");
+        attackSpeedText.text = (gun != null ? gun.AttackRate : playerStats.AttackSpeed).ToString("F2");
         moveSpeedText.text = playerStats.MoveSpeed.ToString();
     }
 }

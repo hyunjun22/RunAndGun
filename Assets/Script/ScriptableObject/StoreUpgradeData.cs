@@ -17,6 +17,7 @@ public class StoreUpgradeData : ScriptableObject
     public UpgradeType Type => type;
     public float IncreasePerLevel => increasePerLevel;
     public int Cost => cost;
-    public bool IsValid => !string.IsNullOrWhiteSpace(id) && cost >= 0 && increasePerLevel > 0f &&
+    protected bool HasValidPrice => !string.IsNullOrWhiteSpace(id) && cost >= 0;
+    public virtual bool IsValid => HasValidPrice && increasePerLevel > 0f &&
         (type == UpgradeType.Damage || type == UpgradeType.AttackSpeed || type == UpgradeType.MoveSpeed);
 }
