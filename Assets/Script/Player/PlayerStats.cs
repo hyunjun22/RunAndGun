@@ -32,12 +32,15 @@ public class PlayerStats : MonoBehaviour
     public float MaxHealth => maxHealth;
     public float CurrentHealth => currentHealth;
     public float MoveSpeed => moveSpeed + GameProgress.GetStatBonus(UpgradeType.MoveSpeed);
-    public float Damage => damage + GameProgress.GetStatBonus(UpgradeType.Damage);
-    public float AttackSpeed => attackSpeed + GameProgress.GetStatBonus(UpgradeType.AttackSpeed);
+    public float Damage => GetDamage(null);
+    public float AttackSpeed => GetAttackSpeed(null);
     public float BulletSpeed => bulletSpeed;
     public int PierceCount => pierceCount;
     public int ProjectileCount => Mathf.Max(1, projectileCount);
     public float ExplosionDamage => explosionDamage;
+
+    public float GetDamage(WeaponUpgradeData weapon) => GameProgress.GetWeaponStat(UpgradeType.Damage, damage, weapon);
+    public float GetAttackSpeed(WeaponUpgradeData weapon) => GameProgress.GetWeaponStat(UpgradeType.AttackSpeed, attackSpeed, weapon);
 
     public void UpgradeExplosionDamage(float amount)
     {

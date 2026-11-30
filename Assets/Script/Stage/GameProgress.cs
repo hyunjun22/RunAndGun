@@ -5,14 +5,16 @@ using UnityEngine;
 
 public static class GameProgress
 {
+    public const string PistolWeaponId = "store.weapon.pistol";
+
     public static int Gold { get; private set; }
-    public static string EquippedWeaponId { get; private set; } = string.Empty;
+    public static string EquippedWeaponId { get; private set; } = PistolWeaponId;
     public static event Action<int> GoldChanged;
     public static event Action SaveStarted;
     public static event Action<bool> SaveFinished;
 
     static Dictionary<string, int> upgradeLevels = new();
-    static Dictionary<UpgradeType, float> statBonuses = new();
+    static Dictionary<(string WeaponId, UpgradeType Type), float> statBonuses = new();
     static ProgressSaveFile saveFile;
 
     static ProgressSaveFile SaveFile => saveFile ??=
@@ -22,7 +24,7 @@ public static class GameProgress
     static void ResetSession()
     {
         Gold = 0;
-        EquippedWeaponId = string.Empty;
+        EquippedWeaponId = PistolWeaponId;
         upgradeLevels.Clear();
         statBonuses.Clear();
         GoldChanged = null;
@@ -34,9 +36,34 @@ public static class GameProgress
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void LoadOnStartup() => Load();
 
-    public static float GetStatBonus(UpgradeType type)
+    public static float GetStatBonus(UpgradeType type, string weaponId = null)
     {
-        return statBonuses.TryGetValue(type, out float bonus) ? bonus : 0f;
+        return statBonuses.TryGetValue((StatWeaponId(weaponId), type), out float bonus) ? bonus : 0f;
+    }
+
+    static string StatWeaponId(string weaponId) =>
+        weaponId == PistolWeaponId ? string.Empty : weaponId ?? string.Empty;
+
+    public static float GetWeaponStat(UpgradeType type, float baseValue, WeaponUpgradeData weapon)
+    {
+        float multiplier = weapon != null ? weapon.GetStatMultiplier(type) : 1f;
+        return baseValue * multiplier + GetStatBonus(type, weapon != null ? weapon.Id : null);
+    }
+
+    public static bool OwnsWeapon(WeaponUpgradeData weapon)
+    {
+        return weapon == null || weapon.Id == PistolWeaponId || GetUpgradeLevel(weapon.Id) > 0;
+    }
+
+    public static bool CanBuyUpgrade(StoreUpgradeData data)
+    {
+        if (data == null || !data.IsValid)
+            return false;
+
+        if (data is WeaponUpgradeData weapon)
+            return EquippedWeaponId != weapon.Id && (OwnsWeapon(weapon) || Gold >= weapon.Cost);
+
+        return OwnsWeapon(data.TargetWeapon) && Gold >= data.Cost;
     }
 
     public static void AddGold(int amount)
@@ -56,29 +83,23 @@ public static class GameProgress
 
     public static bool BuyUpgrade(string id, int cost)
     {
-        return TryBuyUpgrade(id, cost, null, 0f);
+        return TryBuyUpgrade(id, cost, null, null, 0f);
     }
 
     public static bool BuyUpgrade(StoreUpgradeData data)
     {
-        if (data == null || !data.IsValid)
+        if (!CanBuyUpgrade(data))
             return false;
 
         return data is WeaponUpgradeData weapon
             ? BuyOrEquipWeapon(weapon)
-            : TryBuyUpgrade(data.Id, data.Cost, data.Type, data.IncreasePerLevel);
+            : TryBuyUpgrade(data.Id, data.Cost, data.Type, data.TargetWeapon, data.IncreasePerLevel);
     }
 
     static bool BuyOrEquipWeapon(WeaponUpgradeData weapon)
     {
-        if (EquippedWeaponId == weapon.Id)
-            return false;
-
-        if (GetUpgradeLevel(weapon.Id) == 0)
+        if (!OwnsWeapon(weapon))
         {
-            if (Gold < weapon.Cost)
-                return false;
-
             Gold -= weapon.Cost;
             upgradeLevels[weapon.Id] = 1;
         }
@@ -88,29 +109,21 @@ public static class GameProgress
         return true;
     }
 
-    public static void EquipDefaultWeapon()
-    {
-        if (string.IsNullOrEmpty(EquippedWeaponId))
-            return;
-
-        EquippedWeaponId = string.Empty;
-        SaveAndNotify();
-    }
-
-    static bool TryBuyUpgrade(string id, int cost, UpgradeType? type, float increase)
+    static bool TryBuyUpgrade(string id, int cost, UpgradeType? type, WeaponUpgradeData weapon, float increase)
     {
         if (string.IsNullOrWhiteSpace(id) || cost < 0 || Gold < cost)
             return false;
 
         int level = GetUpgradeLevel(id);
-        float bonus = type.HasValue ? GetStatBonus(type.Value) + increase : 0f;
+        string weaponId = StatWeaponId(weapon != null ? weapon.Id : null);
+        float bonus = type.HasValue ? GetStatBonus(type.Value, weaponId) + increase : 0f;
         if (level == int.MaxValue || float.IsNaN(bonus) || float.IsInfinity(bonus))
             return false;
 
         Gold -= cost;
         upgradeLevels[id] = level + 1;
         if (type.HasValue)
-            statBonuses[type.Value] = bonus;
+            statBonuses[(weaponId, type.Value)] = bonus;
         SaveAndNotify();
 
         return true;
@@ -132,8 +145,8 @@ public static class GameProgress
         };
         foreach (var (id, level) in upgradeLevels)
             snapshot.upgrades.Add(new SavedUpgrade { id = id, level = level });
-        foreach (var (type, amount) in statBonuses)
-            snapshot.statBonuses.Add(new SavedStatBonus { type = type, amount = amount });
+        foreach (var (stat, amount) in statBonuses)
+            snapshot.statBonuses.Add(new SavedStatBonus { weaponId = stat.WeaponId, type = stat.Type, amount = amount });
         return WriteSnapshot(snapshot);
     }
 
@@ -162,7 +175,7 @@ public static class GameProgress
 
     static bool TryApplySnapshot(ProgressSaveData snapshot)
     {
-        if (snapshot == null || snapshot.version != ProgressSaveData.CurrentVersion || snapshot.gold < 0 ||
+        if (snapshot == null || snapshot.version < 1 || snapshot.version > ProgressSaveData.CurrentVersion || snapshot.gold < 0 ||
             snapshot.upgrades == null || snapshot.statBonuses == null)
             return false;
 
@@ -174,19 +187,19 @@ public static class GameProgress
                 return false;
         }
 
-        var loadedBonuses = new Dictionary<UpgradeType, float>();
+        var loadedBonuses = new Dictionary<(string WeaponId, UpgradeType Type), float>();
         foreach (var stat in snapshot.statBonuses)
         {
             if (!Enum.IsDefined(typeof(UpgradeType), stat.type) || stat.amount <= 0f ||
                 float.IsNaN(stat.amount) || float.IsInfinity(stat.amount) ||
-                !loadedBonuses.TryAdd(stat.type, stat.amount))
+                !loadedBonuses.TryAdd((StatWeaponId(stat.weaponId), stat.type), stat.amount))
                 return false;
         }
 
         Gold = snapshot.gold;
         EquippedWeaponId = !string.IsNullOrEmpty(snapshot.equippedWeaponId) && loadedLevels.ContainsKey(snapshot.equippedWeaponId)
             ? snapshot.equippedWeaponId
-            : string.Empty;
+            : PistolWeaponId;
         upgradeLevels = loadedLevels;
         statBonuses = loadedBonuses;
         return true;
@@ -194,7 +207,11 @@ public static class GameProgress
 
     public static bool ResetProgress()
     {
-        var empty = new ProgressSaveData { version = ProgressSaveData.CurrentVersion };
+        var empty = new ProgressSaveData
+        {
+            version = ProgressSaveData.CurrentVersion,
+            equippedWeaponId = PistolWeaponId
+        };
         if (!WriteSnapshot(empty))
             return false;
 

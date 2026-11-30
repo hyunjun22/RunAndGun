@@ -14,8 +14,8 @@ public class Gun : MonoBehaviour
     WeaponUpgradeData equippedWeapon;
     float nextAttackTime;
 
-    public float AttackRate => playerStats.AttackSpeed * (equippedWeapon != null ? equippedWeapon.AttackRateMultiplier : 1f);
-    public float ProjectileDamage => playerStats.Damage * (equippedWeapon != null ? equippedWeapon.ProjectileDamageMultiplier : 1f);
+    public float AttackRate => playerStats.GetAttackSpeed(equippedWeapon);
+    public float ProjectileDamage => playerStats.GetDamage(equippedWeapon);
 
     void Awake()
     {

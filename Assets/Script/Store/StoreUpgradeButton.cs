@@ -4,9 +4,29 @@ using UnityEngine;
 public class StoreUpgradeButton : MonoBehaviour
 {
     [SerializeField] StoreUpgradeData upgradeData;
+    [SerializeField] UnityEngine.UI.Image equippedBorder;
 
-    void OnEnable() { GetComponent<UnityEngine.UI.Button>().onClick.AddListener(ShowDescription); }
-    void OnDisable() { GetComponent<UnityEngine.UI.Button>().onClick.RemoveListener(ShowDescription); }
+    void OnEnable()
+    {
+        GetComponent<UnityEngine.UI.Button>().onClick.AddListener(ShowDescription);
+        if (equippedBorder == null)
+            return;
+
+        GameProgress.GoldChanged += RefreshEquippedBorder;
+        RefreshEquippedBorder(GameProgress.Gold);
+    }
+
+    void OnDisable()
+    {
+        GetComponent<UnityEngine.UI.Button>().onClick.RemoveListener(ShowDescription);
+        GameProgress.GoldChanged -= RefreshEquippedBorder;
+    }
+
+    void RefreshEquippedBorder(int _)
+    {
+        equippedBorder.enabled = upgradeData is WeaponUpgradeData weapon &&
+            GameProgress.EquippedWeaponId == weapon.Id;
+    }
 
     void ShowDescription()
     {

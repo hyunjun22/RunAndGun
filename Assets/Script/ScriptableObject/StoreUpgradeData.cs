@@ -8,6 +8,8 @@ public class StoreUpgradeData : ScriptableObject
     [SerializeField] string upgradeName;
     [SerializeField, TextArea] string description;
     [SerializeField] UpgradeType type;
+    [Tooltip("Leave empty for pistol and movement-speed upgrades.")]
+    [SerializeField] WeaponUpgradeData targetWeapon;
     [SerializeField, Min(0.01f)] float increasePerLevel = 1f;
     [SerializeField, Min(0)] int cost = 100;
 
@@ -15,9 +17,13 @@ public class StoreUpgradeData : ScriptableObject
     public string UpgradeName => upgradeName;
     public string Description => (description ?? "").Replace("{Value}", increasePerLevel.ToString("0.##"));
     public UpgradeType Type => type;
+    public WeaponUpgradeData TargetWeapon => targetWeapon;
     public float IncreasePerLevel => increasePerLevel;
     public int Cost => cost;
     protected bool HasValidPrice => !string.IsNullOrWhiteSpace(id) && cost >= 0;
     public virtual bool IsValid => HasValidPrice && increasePerLevel > 0f &&
-        (type == UpgradeType.Damage || type == UpgradeType.AttackSpeed || type == UpgradeType.MoveSpeed);
+        (type == UpgradeType.MoveSpeed
+            ? targetWeapon == null
+            : (type == UpgradeType.Damage || type == UpgradeType.AttackSpeed) &&
+              (targetWeapon == null || targetWeapon.IsValid));
 }

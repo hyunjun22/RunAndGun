@@ -74,12 +74,6 @@ public class StoreUI : MonoBehaviour
         RefreshDescription();
     }
 
-    public void EquipDefaultWeapon()
-    {
-        GameProgress.EquipDefaultWeapon();
-        CloseDescription();
-    }
-
     void OnGoldChanged(int amount) { RefreshDescription(); }
 
     void RefreshDescription()
@@ -96,24 +90,25 @@ public class StoreUI : MonoBehaviour
 
         if (recentStateHeading != null) recentStateHeading.text = statHeading;
         upgradeStateText.gameObject.SetActive(true);
-        float current = baseStats.GetStat(selectedUpgrade.Type) + GameProgress.GetStatBonus(selectedUpgrade.Type);
+        float current = GameProgress.GetWeaponStat(selectedUpgrade.Type, baseStats.GetStat(selectedUpgrade.Type), selectedUpgrade.TargetWeapon);
         recentStateText.text = current.ToString("0.##");
         upgradeStateText.text = (current + selectedUpgrade.IncreasePerLevel).ToString("0.##");
         spentGoldText.text = $"{selectedUpgrade.Cost:N0} G";
-        if (buttonText != null) buttonText.text = upgradeButtonLabel;
-        upgradeButton.interactable = selectedUpgrade.IsValid && GameProgress.Gold >= selectedUpgrade.Cost;
+        if (buttonText != null)
+            buttonText.text = GameProgress.OwnsWeapon(selectedUpgrade.TargetWeapon) ? upgradeButtonLabel : "무기 구매 필요";
+        upgradeButton.interactable = GameProgress.CanBuyUpgrade(selectedUpgrade);
     }
 
     void RefreshWeaponDescription(WeaponUpgradeData weapon)
     {
         bool equipped = GameProgress.EquippedWeaponId == weapon.Id;
-        bool owned = GameProgress.GetUpgradeLevel(weapon.Id) > 0;
+        bool owned = GameProgress.OwnsWeapon(weapon);
         if (recentStateHeading != null) recentStateHeading.text = "보유 상태";
         recentStateText.text = equipped ? "장착 중" : owned ? "보유 중" : "미보유";
         upgradeStateText.gameObject.SetActive(false);
         spentGoldText.text = owned ? string.Empty : $"{weapon.Cost:N0} G";
         if (buttonText != null)
             buttonText.text = equipped ? "장착 중" : owned ? "장착" : "구매 후 장착";
-        upgradeButton.interactable = !equipped && (owned || GameProgress.Gold >= weapon.Cost);
+        upgradeButton.interactable = GameProgress.CanBuyUpgrade(weapon);
     }
 }

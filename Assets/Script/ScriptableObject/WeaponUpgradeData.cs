@@ -24,6 +24,16 @@ public sealed class WeaponUpgradeData : StoreUpgradeData
     public float ProjectileDamageMultiplier => projectileDamageMultiplier;
     public float ProjectileRange => projectileRange;
 
+    public float GetStatMultiplier(UpgradeType type)
+    {
+        return type switch
+        {
+            UpgradeType.Damage => ProjectileDamageMultiplier,
+            UpgradeType.AttackSpeed => AttackRateMultiplier,
+            _ => 1f
+        };
+    }
+
     public override bool IsValid => HasValidPrice && weaponSprite != null &&
         projectilesPerShot > 0 && attackRateMultiplier > 0f && projectileSpeedMultiplier > 0f &&
         projectileDamageMultiplier > 0f && projectileRange > 0f;

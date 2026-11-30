@@ -6,7 +6,7 @@ using UnityEngine;
 [Serializable]
 internal sealed class ProgressSaveData
 {
-    public const int CurrentVersion = 1;
+    public const int CurrentVersion = 2;
 
     public int version;
     public int gold;
@@ -25,6 +25,7 @@ internal struct SavedUpgrade
 [Serializable]
 internal struct SavedStatBonus
 {
+    public string weaponId;
     public UpgradeType type;
     public float amount;
 }
