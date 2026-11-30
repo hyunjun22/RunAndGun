@@ -171,6 +171,7 @@ public class StageSelectUI : MonoBehaviour
             {
                 EnemyType.Zombie => "좀비",
                 EnemyType.Skeleton => "스켈레톤",
+                EnemyType.PumpkinMan => "자폭 호박",
                 _ => enemy.Key.ToString()
             };
 

@@ -3,7 +3,7 @@ using System;
 
 public enum EnemyType
 {
-    Zombie, Skeleton
+    Zombie, Skeleton, PumpkinMan
 }
 
 [Serializable]

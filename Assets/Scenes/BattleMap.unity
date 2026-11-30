@@ -61123,6 +61123,10 @@ MonoBehaviour:
   skeletonPoolSize: 10
   arrowPrefab: {fileID: 7357358688476099232, guid: 8c1c694409c047d4ab35951f9a2c2525, type: 3}
   arrowPoolSize: 40
+  pumpkinManPrefab: {fileID: 7486435103000773215, guid: 0c98f5bc1e3557f4ebbe955c629474cf, type: 3}
+  pumpkinManPoolSize: 6
+  pumpkinExplosionPrefab: {fileID: 6102642571811758926, guid: a7d403a507322c840a2ad5f18e49bada, type: 3}
+  pumpkinExplosionPoolSize: 4
 --- !u!1 &1539393852
 GameObject:
   m_ObjectHideFlags: 0

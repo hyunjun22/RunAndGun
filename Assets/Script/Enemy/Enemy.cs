@@ -70,6 +70,17 @@ public abstract class Enemy : MonoBehaviour
 
     protected abstract void Act();
 
+    protected bool HasLineOfSight(Vector2 direction, float distance)
+    {
+        foreach (RaycastHit2D hit in Physics2D.RaycastAll(transform.position, direction, distance))
+        {
+            if (hit.collider.isTrigger || hit.collider.GetComponentInParent<Enemy>() != null ||
+                hit.collider.GetComponentInParent<Player>() != null) continue;
+            return false;
+        }
+        return true;
+    }
+
     public void takeDamage(float damage)
     {
         if (!gameObject.activeInHierarchy || currentHealth <= 0f) return;

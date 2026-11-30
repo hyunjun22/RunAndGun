@@ -87,6 +87,7 @@ public class StageSpawner : MonoBehaviour
         {
             EnemyType.Zombie => poolManager.GetZombie(),
             EnemyType.Skeleton => poolManager.GetSkeleton(),
+            EnemyType.PumpkinMan => poolManager.GetPumpkinMan(),
             _ => null
         };
 

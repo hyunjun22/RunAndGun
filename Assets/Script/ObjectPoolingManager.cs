@@ -14,6 +14,10 @@ public class ObjectPoolingManager : MonoBehaviour
     [SerializeField, Min(0)] int skeletonPoolSize = 10;
     [SerializeField] GameObject arrowPrefab;
     [SerializeField, Min(0)] int arrowPoolSize = 40;
+    [SerializeField] GameObject pumpkinManPrefab;
+    [SerializeField, Min(0)] int pumpkinManPoolSize = 6;
+    [SerializeField] GameObject pumpkinExplosionPrefab;
+    [SerializeField, Min(0)] int pumpkinExplosionPoolSize = 4;
 
 
     List<GameObject> zombiePoolList = new List<GameObject>();
@@ -21,6 +25,8 @@ public class ObjectPoolingManager : MonoBehaviour
     List<GameObject> explosionPoolList = new List<GameObject>();
     readonly List<GameObject> skeletonPoolList = new List<GameObject>();
     readonly List<GameObject> arrowPoolList = new List<GameObject>();
+    readonly List<GameObject> pumpkinManPoolList = new List<GameObject>();
+    readonly List<GameObject> pumpkinExplosionPoolList = new List<GameObject>();
     Transform inactiveRoot;
 
     void Awake()
@@ -39,6 +45,8 @@ public class ObjectPoolingManager : MonoBehaviour
         SimpleSetting(explosionPrefab, explosionPoolSize, explosionPoolList);
         SimpleSetting(skeletonPrefab, skeletonPoolSize, skeletonPoolList);
         SimpleSetting(arrowPrefab, arrowPoolSize, arrowPoolList);
+        SimpleSetting(pumpkinManPrefab, pumpkinManPoolSize, pumpkinManPoolList);
+        SimpleSetting(pumpkinExplosionPrefab, pumpkinExplosionPoolSize, pumpkinExplosionPoolList);
     }
 
 
@@ -80,25 +88,16 @@ public class ObjectPoolingManager : MonoBehaviour
         return newBullet;
     }
 
-    public void PlayExplosion(Vector3 position)
+    public void PlayExplosion(Vector3 position) => PlayExplosion(position, explosionPrefab, explosionPoolList);
+
+    public void PlayPumpkinExplosion(Vector3 position) =>
+        PlayExplosion(position, pumpkinExplosionPrefab, pumpkinExplosionPoolList);
+
+    void PlayExplosion(Vector3 position, GameObject prefab, List<GameObject> pool)
     {
-        if (explosionPrefab == null) return;
-        GameObject effect = null;
-        foreach (GameObject candidate in explosionPoolList)
-        {
-            if (!candidate.activeInHierarchy)
-            {
-                effect = candidate;
-                break;
-            }
-        }
-        if (effect == null)
-        {
-            effect = CreatePooled(explosionPrefab);
-            explosionPoolList.Add(effect);
-        }
-        effect.transform.position = position;
-        effect.transform.rotation = Quaternion.identity;
+        GameObject effect = GetAvailable(prefab, pool);
+        if (effect == null) return;
+        effect.transform.SetPositionAndRotation(position, Quaternion.identity);
         effect.SetActive(true);
     }
 
@@ -133,4 +132,11 @@ public class ObjectPoolingManager : MonoBehaviour
     }
 
     public GameObject GetArrow() => GetAvailable(arrowPrefab, arrowPoolList);
+
+    public GameObject GetPumpkinMan()
+    {
+        GameObject obj = GetAvailable(pumpkinManPrefab, pumpkinManPoolList);
+        if (obj != null) obj.GetComponent<PumpkinMan>().SetPoolManager(this);
+        return obj;
+    }
 }

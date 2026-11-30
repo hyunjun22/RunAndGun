@@ -22,3 +22,7 @@ MonoBehaviour:
     count: 5
     startDelay: 0
     interval: 1
+  - enemyType: 2
+    count: 5
+    startDelay: 0
+    interval: 1
