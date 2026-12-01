@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using UnityEngine.SceneManagement;
@@ -23,6 +25,7 @@ public class StageSelectUI : MonoBehaviour
 
     [Header("Gold")]
     [SerializeField] Text goldText;
+    [SerializeField] TMP_Text stageGoldText;
 
     [Header("Enemy List")]
     [SerializeField] Transform enemyListContent;
@@ -44,14 +47,16 @@ public class StageSelectUI : MonoBehaviour
 
     void UpdateGoldText(int amount)
     {
-        if (goldText != null) goldText.text = $"{amount:N0} G";
+        string value = $"{amount:N0} G";
+        if (goldText != null) goldText.text = value;
+        if (stageGoldText != null) stageGoldText.text = value;
     }
 
 
     void Start()
     {
         stageInfoPanel.SetActive(false);
-        if (storePanel != null) storePanel.SetActive(false);
+        CloseStore();
 
         CreateStageButtons();
     }
@@ -59,26 +64,35 @@ public class StageSelectUI : MonoBehaviour
     public void OpenStore()
     {
         if (storePanel != null) storePanel.SetActive(true);
+        if (goldText != null) goldText.gameObject.SetActive(true);
     }
 
     public void CloseStore()
     {
         if (storePanel != null) storePanel.SetActive(false);
+        if (goldText != null && stageGoldText != null) goldText.gameObject.SetActive(false);
+    }
+
+    public void ReturnToTitle()
+    {
+        StageSession.SelectedStage = null;
+        Time.timeScale = 1f;
+        SceneManager.LoadScene("Title");
     }
 
     void CreateStageButtons()
     {
         RectTransform previousButton = null;
+        Button firstButton = null;
         foreach (StageData stage in stages)
         {
             if (stage == null)
                 continue;
 
             Button button = Instantiate(stageButtonPrefab, stageButtonContainer);
-            Text buttonText = button.GetComponentInChildren<Text>();
-
-            if (buttonText != null)
-                buttonText.text = string.IsNullOrWhiteSpace(stage.buttonLabel) ? stage.stageName : stage.buttonLabel;
+            button.GetComponent<StageButtonView>().Show(stage);
+            if (firstButton == null)
+                firstButton = button;
 
             button.onClick.AddListener(() => SelectStage(stage));
 
@@ -90,6 +104,8 @@ public class StageSelectUI : MonoBehaviour
         }
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(stageButtonContainer);
+        if (firstButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(firstButton.gameObject);
     }
 
     void AddStageConnection(RectTransform from, RectTransform to)
@@ -103,7 +119,7 @@ public class StageSelectUI : MonoBehaviour
         lineObject.GetComponent<LayoutElement>().ignoreLayout = true;
 
         var image = lineObject.GetComponent<UnityEngine.UI.Image>();
-        image.color = new Color(0.8f, 0.8f, 0.8f);
+        image.color = new Color32(152, 111, 80, 255);
         image.raycastTarget = false;
         stageConnections.Add((from, to, line));
     }
@@ -117,7 +133,7 @@ public class StageSelectUI : MonoBehaviour
             Vector2 delta = end - start;
             line.localPosition = (start + end) * 0.5f;
             line.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(delta.y, delta.x) * Mathf.Rad2Deg);
-            line.sizeDelta = new Vector2(delta.magnitude, 5f);
+            line.sizeDelta = new Vector2(delta.magnitude, 4f);
         }
     }
 
@@ -129,7 +145,7 @@ public class StageSelectUI : MonoBehaviour
 
         stageNameText.text = stage.stageName;
         descriptionText.text = stage.description;
-        rewardGoldText.text = $"{stage.rewardGold} G";
+        rewardGoldText.text = $"보상  {stage.rewardGold:N0} G";
 
         UpdateEnemyList();
 
