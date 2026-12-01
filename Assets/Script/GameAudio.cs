@@ -36,13 +36,13 @@ public sealed class GameAudio : MonoBehaviour
     public static void PlayGunshot(AudioClip weaponShot)
     {
         if (instance != null)
-            instance.Play(weaponShot != null ? weaponShot : instance.pistolShot, .4f);
+            instance.Play(weaponShot != null ? weaponShot : instance.pistolShot, .48f);
     }
 
     public static void PlayPlayerHit()
     {
         if (instance != null)
-            instance.Play(instance.playerHit, .46f);
+            instance.Play(instance.playerHit, .72f);
     }
 
     public static void PlayEnemyDeath()
@@ -52,7 +52,7 @@ public sealed class GameAudio : MonoBehaviour
 
         // An explosion can retire several enemies in the same frame.
         instance.nextEnemyDeathTime = Time.unscaledTime + .06f;
-        instance.Play(instance.enemyDeath, .35f);
+        instance.Play(instance.enemyDeath, .6f);
     }
 
     public static void PlayStageClear()
@@ -64,7 +64,7 @@ public sealed class GameAudio : MonoBehaviour
     public static void PlayWeaponUpgrade()
     {
         if (instance != null)
-            instance.Play(instance.weaponUpgrade, .38f);
+            instance.Play(instance.weaponUpgrade, .85f);
     }
 
     void Play(AudioClip clip, float volume)
