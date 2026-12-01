@@ -82,6 +82,8 @@ public class StageSelectUI : MonoBehaviour
 
     void CreateStageButtons()
     {
+        int columns = stageButtonContainer.GetComponent<UnityEngine.UI.GridLayoutGroup>()?.constraintCount ?? int.MaxValue;
+        int buttonIndex = 0;
         RectTransform previousButton = null;
         Button firstButton = null;
         foreach (StageData stage in stages)
@@ -97,10 +99,11 @@ public class StageSelectUI : MonoBehaviour
             button.onClick.AddListener(() => SelectStage(stage));
 
             var buttonRect = (RectTransform)button.transform;
-            if (previousButton != null)
+            if (previousButton != null && buttonIndex % columns != 0)
                 AddStageConnection(previousButton, buttonRect);
 
             previousButton = buttonRect;
+            buttonIndex++;
         }
 
         LayoutRebuilder.ForceRebuildLayoutImmediate(stageButtonContainer);

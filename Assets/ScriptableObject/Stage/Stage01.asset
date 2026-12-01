@@ -14,15 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageData
   stageId: 0
   stageName: "\uBCBC\uB824\uC9C4 \uD669\uBB34\uC9C0"
-  buttonLabel: "1"
-  description: "\uCCAB\uBC88\uC9F8 \uC2A4\uD14C\uC774\uC9C0"
+  buttonLabel: 1
+  description: "\uD669\uBB34\uC9C0"
   rewardGold: 300
   spawnRules:
   - enemyType: 0
-    count: 30
+    count: 15
     startDelay: 1
     interval: 2
   - enemyType: 1
-    count: 10
+    count: 5
     startDelay: 10
     interval: 3

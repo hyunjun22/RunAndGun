@@ -2444,6 +2444,9 @@ MonoBehaviour:
   - {fileID: 11400000, guid: f4e062c78965f3343b90e94a6dbb3fcf, type: 2}
   - {fileID: 11400000, guid: 8f8009923184c544fbbefd1d69a97da6, type: 2}
   - {fileID: 11400000, guid: 701fab2426a43664192b1edfd24ad2ec, type: 2}
+  - {fileID: 11400000, guid: e04b104caf8d7714b9b5367f93513ebf, type: 2}
+  - {fileID: 11400000, guid: e14641450bf0b52439d17bee42f01d48, type: 2}
+  - {fileID: 11400000, guid: 062f76251cb207746817657824f1abfe, type: 2}
   stageButtonContainer: {fileID: 1421467660}
   stageButtonPrefab: {fileID: 4595992071435972573, guid: 687e1400c16359d4f96db81b6e2169a9, type: 3}
   stageInfoPanel: {fileID: 1142903384}
@@ -6524,7 +6527,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
   m_AnchoredPosition: {x: 0, y: -420}
-  m_SizeDelta: {x: 1062, y: 190}
+  m_SizeDelta: {x: 1062, y: 408}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1421467661
 MonoBehaviour:
@@ -6535,23 +6538,21 @@ MonoBehaviour:
   m_GameObject: {fileID: 1421467659}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 30649d3a9faa99c48a7b1166b86bf2a0, type: 3}
+  m_Script: {fileID: 11500000, guid: 8a8695521f0d02e499659fee002a26c2, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.HorizontalLayoutGroup
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.GridLayoutGroup
   m_Padding:
     m_Left: 0
     m_Right: 0
     m_Top: 0
     m_Bottom: 0
-  m_ChildAlignment: 3
-  m_Spacing: 34
-  m_ChildForceExpandWidth: 1
-  m_ChildForceExpandHeight: 0
-  m_ChildControlWidth: 1
-  m_ChildControlHeight: 0
-  m_ChildScaleWidth: 0
-  m_ChildScaleHeight: 0
-  m_ReverseArrangement: 0
+  m_ChildAlignment: 0
+  m_StartCorner: 0
+  m_StartAxis: 0
+  m_CellSize: {x: 332, y: 190}
+  m_Spacing: {x: 33, y: 28}
+  m_Constraint: 1
+  m_ConstraintCount: 3
 --- !u!1 &1441797605
 GameObject:
   m_ObjectHideFlags: 0

@@ -15,23 +15,23 @@ MonoBehaviour:
   stageId: 0
   stageName: "\uC8FC\uC720\uC18C"
   buttonLabel: 2
-  description: "\uB450\uBC88\uC9F8 \uC2A4\uD14C\uC774\uC9C0"
+  description: "\uC8FC\uC720\uC18C\uC774\uB2E4"
   rewardGold: 500
   spawnRules:
   - enemyType: 0
-    count: 15
+    count: 10
     startDelay: 1
     interval: 2
   - enemyType: 1
-    count: 5
+    count: 3
     startDelay: 15
     interval: 2
   - enemyType: 0
-    count: 10
+    count: 5
     startDelay: 30
     interval: 1
   - enemyType: 1
-    count: 10
+    count: 7
     startDelay: 25
     interval: 1.5
   - enemyType: 2
