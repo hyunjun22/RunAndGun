@@ -3,6 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(AudioSource))]
 public sealed class GameAudio : MonoBehaviour
 {
+    const string MasterVolumeKey = "Audio.MasterVolume";
+
     [SerializeField] AudioClip pistolShot;
     [SerializeField] AudioClip playerHit;
     [SerializeField] AudioClip enemyDeath;
@@ -13,12 +15,21 @@ public sealed class GameAudio : MonoBehaviour
     AudioSource source;
     float nextEnemyDeathTime;
 
+    public static float MasterVolume => AudioListener.volume;
+
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     static void Install()
     {
+        AudioListener.volume = Mathf.Clamp01(PlayerPrefs.GetFloat(MasterVolumeKey, 1f));
         var prefab = Resources.Load<GameObject>("GameAudio");
         if (prefab != null)
             DontDestroyOnLoad(Instantiate(prefab));
+    }
+
+    public static void SetMasterVolume(float volume)
+    {
+        AudioListener.volume = Mathf.Clamp01(volume);
+        PlayerPrefs.SetFloat(MasterVolumeKey, AudioListener.volume);
     }
 
     void Awake()

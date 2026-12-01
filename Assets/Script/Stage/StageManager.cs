@@ -107,7 +107,9 @@ public class StageManager : MonoBehaviour
 
     public void ReturnToMain()
     {
-        // Connect to Button
+        if (GameManager.Instance != null && !GameManager.Instance.TryBeginBattleExit())
+            return;
+
         Time.timeScale = 1f;
         StageSession.SelectedStage = null;
         SceneManager.LoadScene("Main");

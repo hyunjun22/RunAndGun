@@ -12,6 +12,9 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private Text timeText;
     [SerializeField] GameObject pausePanel;
+    [SerializeField] Button pauseResumeButton;
+    [SerializeField] Slider pauseVolumeSlider;
+    [SerializeField] TMP_Text pauseVolumeText;
     [FormerlySerializedAs("gameOverText")]
     [SerializeField] GameObject gameOverPanel;
     [SerializeField] TMP_Text survivalTimeText;
@@ -86,7 +89,13 @@ public class GameManager : MonoBehaviour
     {
         isPaused = true;
         Time.timeScale = 0f;
+        if (pauseVolumeSlider != null)
+            pauseVolumeSlider.SetValueWithoutNotify(GameAudio.MasterVolume);
+        UpdatePauseVolumeText();
         pausePanel.SetActive(true);
+
+        if (pauseResumeButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(pauseResumeButton.gameObject);
     }
 
     void ResumeGame()
@@ -94,6 +103,20 @@ public class GameManager : MonoBehaviour
         isPaused = false;
         Time.timeScale = 1f;
         pausePanel.SetActive(false);
+        if (pauseResumeButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(null);
+    }
+
+    public void SetPauseVolume(float volume)
+    {
+        GameAudio.SetMasterVolume(volume);
+        UpdatePauseVolumeText();
+    }
+
+    void UpdatePauseVolumeText()
+    {
+        if (pauseVolumeText != null)
+            pauseVolumeText.text = $"{Mathf.RoundToInt(GameAudio.MasterVolume * 100f)}%";
     }
 
     // 키보드 입력 처리
@@ -129,19 +152,17 @@ public class GameManager : MonoBehaviour
 
     public void RestartGame()
     {
-        if (isLeavingBattle)
+        if (!TryBeginBattleExit())
             return;
 
-        isLeavingBattle = true;
         SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
     }
 
     public void QuitGame()
     {
-        if (isLeavingBattle)
+        if (!TryBeginBattleExit())
             return;
 
-        isLeavingBattle = true;
 #if UNITY_EDITOR
         StageSession.SelectedStage = null;
         Time.timeScale = 1f;
@@ -149,5 +170,14 @@ public class GameManager : MonoBehaviour
 #else
         Application.Quit();
 #endif
+    }
+
+    internal bool TryBeginBattleExit()
+    {
+        if (isLeavingBattle)
+            return false;
+
+        isLeavingBattle = true;
+        return true;
     }
 }
