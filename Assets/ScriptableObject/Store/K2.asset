@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85e0b23ad6d83fc4a91264b0ae5deccb, type: 3}
+  m_Name: K2
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeData
+  id: store.weapon.k2
+  upgradeName: K2
+  description: "\uD0C4 \uD37C\uC9D0\uC774 \uC801\uACE0 \uBE60\uB974\uAC8C \uC5F0\uC0AC\uD569\uB2C8\uB2E4."
+  type: 0
+  targetWeapon: {fileID: 0}
+  increasePerLevel: 1
+  cost: 600
+  weaponSprite: {fileID: -8359404475748705320, guid: 2cf78f57b0635a94580036bcaef90520, type: 3}
+  shotSound: {fileID: 8300000, guid: d3f2365621a8bab45b73f48f24add0ff, type: 3}
+  muzzleOffset: {x: 0.6875, y: 0.0625}
+  projectilesPerShot: 1
+  volleySpread: 5
+  aimSpread: 5
+  attackRateMultiplier: 2.2
+  projectileSpeedMultiplier: 1.35
+  projectileDamageMultiplier: 1.4
+  projectileRange: 22

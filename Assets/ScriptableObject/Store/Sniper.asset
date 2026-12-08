@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85e0b23ad6d83fc4a91264b0ae5deccb, type: 3}
+  m_Name: Sniper
+  m_EditorClassIdentifier: Assembly-CSharp::WeaponUpgradeData
+  id: store.weapon.sniper
+  upgradeName: "\uC2A4\uB098\uC774\uD37C"
+  description: "\uACF5\uACA9 \uC18D\uB3C4\uB294 \uB290\uB9AC\uC9C0\uB9CC \uBA40\uB9AC \uC788\uB294 \uC801\uC5D0\uAC8C \uD070 \uD53C\uD574\uB97C \uC90D\uB2C8\uB2E4."
+  type: 0
+  targetWeapon: {fileID: 0}
+  increasePerLevel: 1
+  cost: 850
+  weaponSprite: {fileID: 1991102222967748467, guid: 2cf78f57b0635a94580036bcaef90520, type: 3}
+  shotSound: {fileID: 8300000, guid: fda115ae8804a9046b686483a59339e0, type: 3}
+  muzzleOffset: {x: 0.71875, y: 0.0625}
+  projectilesPerShot: 1
+  volleySpread: 0
+  aimSpread: 0
+  attackRateMultiplier: 0.55
+  projectileSpeedMultiplier: 1.8
+  projectileDamageMultiplier: 5.5
+  projectileRange: 28
