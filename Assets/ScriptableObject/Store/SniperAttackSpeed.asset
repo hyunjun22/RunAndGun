@@ -17,5 +17,5 @@ MonoBehaviour:
   description: "\uCD08\uB2F9 \uBC1C\uC0AC \uD69F\uC218\uAC00 {Value} \uC99D\uAC00\uD569\uB2C8\uB2E4."
   type: 1
   targetWeapon: {fileID: 11400000, guid: 7a1dafc4692d5f046b563b70971e966f, type: 2}
-  increasePerLevel: 0.12
-  cost: 150
+  increasePerLevel: 0.13
+  cost: 200

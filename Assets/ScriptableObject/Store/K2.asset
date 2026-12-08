@@ -24,8 +24,9 @@ MonoBehaviour:
   muzzleOffset: {x: 0.6875, y: 0.0625}
   projectilesPerShot: 1
   volleySpread: 5
+  pelletScatter: 0
   aimSpread: 5
-  attackRateMultiplier: 2.2
+  attackRateMultiplier: 2.25
   projectileSpeedMultiplier: 1.35
-  projectileDamageMultiplier: 1.4
+  projectileDamageMultiplier: 1.8
   projectileRange: 22

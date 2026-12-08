@@ -18,7 +18,7 @@ MonoBehaviour:
   type: 0
   targetWeapon: {fileID: 0}
   increasePerLevel: 1
-  cost: 250
+  cost: 400
   weaponSprite: {fileID: 8825122022161924940, guid: 2cf78f57b0635a94580036bcaef90520, type: 3}
   shotSound: {fileID: 8300000, guid: fda115ae8804a9046b686483a59339e0, type: 3}
   muzzleOffset: {x: 0.68, y: 0.03}
@@ -26,7 +26,7 @@ MonoBehaviour:
   volleySpread: 64
   pelletScatter: 1
   aimSpread: 8
-  attackRateMultiplier: 0.72
+  attackRateMultiplier: 0.75
   projectileSpeedMultiplier: 1.1
-  projectileDamageMultiplier: 0.55
+  projectileDamageMultiplier: 0.6
   projectileRange: 8.5

@@ -892,7 +892,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 120 G
+  m_text: 160 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -1638,8 +1638,8 @@ RectTransform:
   m_Children:
   - {fileID: 389572601}
   - {fileID: 1498304732}
-  - {fileID: 1259323221}
   - {fileID: 897546815}
+  - {fileID: 1259323221}
   - {fileID: 1781644252}
   - {fileID: 472038714}
   - {fileID: 1076394833}
@@ -2103,7 +2103,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 120 G
+  m_text: 160 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -4749,8 +4749,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 683071045}
-  - {fileID: 1203076170}
   - {fileID: 1022657761}
+  - {fileID: 1203076170}
   - {fileID: 301249922}
   - {fileID: 1994237306}
   - {fileID: 1014351093}
@@ -6200,10 +6200,10 @@ MonoBehaviour:
   categories:
   - options: {fileID: 683071044}
     highlight: {fileID: 566130410}
-  - options: {fileID: 1203076169}
-    highlight: {fileID: 1550700744}
   - options: {fileID: 1022657760}
     highlight: {fileID: 1383663372}
+  - options: {fileID: 1203076169}
+    highlight: {fileID: 1550700744}
   - options: {fileID: 301249921}
     highlight: {fileID: 1184451573}
   - options: {fileID: 1994237305}
@@ -9189,7 +9189,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -446}
+  m_AnchoredPosition: {x: 0, y: -330}
   m_SizeDelta: {x: 428, y: 102}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &897546816
@@ -9207,7 +9207,7 @@ MonoBehaviour:
   upgradeData: {fileID: 11400000, guid: a5a77601567177048b948726ddb27eed, type: 2}
   equippedBorder: {fileID: 37531603}
   priceLabel: {fileID: 0}
-  categoryIndex: 2
+  categoryIndex: 1
 --- !u!114 &897546817
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10507,7 +10507,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100 G
+  m_text: 80 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -11441,7 +11441,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 0, y: -330}
+  m_AnchoredPosition: {x: 0, y: -446}
   m_SizeDelta: {x: 428, y: 102}
   m_Pivot: {x: 0, y: 1}
 --- !u!114 &1259323222
@@ -11459,7 +11459,7 @@ MonoBehaviour:
   upgradeData: {fileID: 11400000, guid: 12eba2383a24a524d99298563b60722c, type: 2}
   equippedBorder: {fileID: 1893599468}
   priceLabel: {fileID: 0}
-  categoryIndex: 1
+  categoryIndex: 2
 --- !u!114 &1259323223
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -11733,7 +11733,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 150 G
+  m_text: 200 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -11950,7 +11950,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100 G
+  m_text: 80 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -13238,7 +13238,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100 G
+  m_text: 120 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -14972,7 +14972,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 100 G
+  m_text: 120 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}
@@ -18414,7 +18414,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 150 G
+  m_text: 200 G
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 0593c2414d379634fb19124bef923e11, type: 2}
   m_sharedMaterial: {fileID: -4159883795181221445, guid: 0593c2414d379634fb19124bef923e11, type: 2}

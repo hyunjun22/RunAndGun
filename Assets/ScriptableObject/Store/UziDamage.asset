@@ -17,5 +17,5 @@ MonoBehaviour:
   description: "Uzi \uD0C4 \uD55C \uBC1C\uC758 \uB370\uBBF8\uC9C0\uAC00 {Value} \uC99D\uAC00\uD569\uB2C8\uB2E4."
   type: 0
   targetWeapon: {fileID: 11400000, guid: a5a77601567177048b948726ddb27eed, type: 2}
-  increasePerLevel: 2
-  cost: 100
+  increasePerLevel: 1.5
+  cost: 80
