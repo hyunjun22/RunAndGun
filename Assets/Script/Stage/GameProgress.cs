@@ -55,6 +55,11 @@ public static class GameProgress
         return weapon == null || weapon.Id == PistolWeaponId || GetUpgradeLevel(weapon.Id) > 0;
     }
 
+    public static bool IsUpgradeComplete(StoreUpgradeData data) =>
+        data != null && data is not WeaponUpgradeData &&
+        data.Type is (UpgradeType.Damage or UpgradeType.AttackSpeed or UpgradeType.Pierce) &&
+        GetUpgradeLevel(data.Id) > 0;
+
     public static bool CanBuyUpgrade(StoreUpgradeData data)
     {
         if (data == null || !data.IsValid)
@@ -63,7 +68,7 @@ public static class GameProgress
         if (data is WeaponUpgradeData weapon)
             return EquippedWeaponId != weapon.Id && (OwnsWeapon(weapon) || Gold >= weapon.Cost);
 
-        return OwnsWeapon(data.TargetWeapon) && Gold >= data.Cost;
+        return !IsUpgradeComplete(data) && OwnsWeapon(data.TargetWeapon) && Gold >= data.Cost;
     }
 
     public static void AddGold(int amount)

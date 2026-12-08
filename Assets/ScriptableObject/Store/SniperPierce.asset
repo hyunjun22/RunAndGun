@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4374a9db52d1ace48832186d154326a1, type: 3}
+  m_Name: SniperPierce
+  m_EditorClassIdentifier: Assembly-CSharp::StoreUpgradeData
+  id: store.weapon.sniper.pierce
+  upgradeName: "\uC2A4\uB098\uC774\uD37C \uAD00\uD1B5"
+  description: "\uD0C4\uD658\uC774 \uC801 \uD55C \uB9C8\uB9AC\uB97C \uB354 \uD1B5\uACFC\uD569\uB2C8\uB2E4."
+  type: 4
+  targetWeapon: {fileID: 11400000, guid: 7a1dafc4692d5f046b563b70971e966f, type: 2}
+  increasePerLevel: 1
+  cost: 200

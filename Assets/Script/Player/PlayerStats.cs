@@ -41,6 +41,8 @@ public class PlayerStats : MonoBehaviour
 
     public float GetDamage(WeaponUpgradeData weapon) => GameProgress.GetWeaponStat(UpgradeType.Damage, damage, weapon);
     public float GetAttackSpeed(WeaponUpgradeData weapon) => GameProgress.GetWeaponStat(UpgradeType.AttackSpeed, attackSpeed, weapon);
+    public int GetPierceCount(WeaponUpgradeData weapon) =>
+        Mathf.RoundToInt(GameProgress.GetWeaponStat(UpgradeType.Pierce, PierceCount, weapon));
 
     public void UpgradeExplosionDamage(float amount)
     {

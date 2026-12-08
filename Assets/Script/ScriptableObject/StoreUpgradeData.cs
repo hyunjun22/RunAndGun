@@ -21,9 +21,12 @@ public class StoreUpgradeData : ScriptableObject
     public float IncreasePerLevel => increasePerLevel;
     public int Cost => cost;
     protected bool HasValidPrice => !string.IsNullOrWhiteSpace(id) && cost >= 0;
-    public virtual bool IsValid => HasValidPrice && increasePerLevel > 0f &&
-        (type == UpgradeType.MoveSpeed
-            ? targetWeapon == null
-            : (type == UpgradeType.Damage || type == UpgradeType.AttackSpeed) &&
-              (targetWeapon == null || targetWeapon.IsValid));
+    public virtual bool IsValid => HasValidPrice && increasePerLevel > 0f && (type switch
+    {
+        UpgradeType.MoveSpeed => targetWeapon == null,
+        UpgradeType.Damage or UpgradeType.AttackSpeed => targetWeapon == null || targetWeapon.IsValid,
+        UpgradeType.Pierce => targetWeapon != null && targetWeapon.IsValid &&
+            increasePerLevel == Mathf.Floor(increasePerLevel),
+        _ => false
+    });
 }

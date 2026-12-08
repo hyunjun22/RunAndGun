@@ -63,7 +63,9 @@ public class Gun : MonoBehaviour
         Vector3 origin = Muzzle.position;
         float speed = playerStats.BulletSpeed;
         float damage = ProjectileDamage;
+        int pierceCount = playerStats.GetPierceCount(equippedWeapon);
         float aimOffset = 0f;
+        float pelletScatter = 0f;
 
         if (equippedWeapon != null)
         {
@@ -71,6 +73,7 @@ public class Gun : MonoBehaviour
             speed *= equippedWeapon.ProjectileSpeedMultiplier;
             float halfCone = equippedWeapon.AimSpread * 0.5f;
             aimOffset = Random.Range(-halfCone, halfCone);
+            pelletScatter = equippedWeapon.PelletScatter;
             Vector2 muzzleOffset = equippedWeapon.MuzzleOffset;
             if (spriteRenderer.flipY)
                 muzzleOffset.y = -muzzleOffset.y;
@@ -84,8 +87,14 @@ public class Gun : MonoBehaviour
 
         for (int i = 0; i < count; i++)
         {
-            float angle = aimOffset - spread * 0.5f + step * i;
-            Quaternion offset = Quaternion.Euler(0f, 0f, angle);
+            float angle = -spread * 0.5f + step * i;
+            if (pelletScatter > 0f && count > 1)
+            {
+                // Sample each pellet's section of the cone so the spread varies without clustering on one side.
+                float sampledAngle = -spread * 0.5f + spread * (i + Random.value) / count;
+                angle = Mathf.Lerp(angle, sampledAngle, pelletScatter);
+            }
+            Quaternion offset = Quaternion.Euler(0f, 0f, angle + aimOffset);
             Vector2 shotDirection = offset * direction;
             GameObject bullet = ObjPoolManager.GetBullet();
             if (bullet == null) return;
@@ -96,7 +105,7 @@ public class Gun : MonoBehaviour
             bullet.GetComponent<Rigidbody2D>().linearVelocity = shotDirection * speed;
             Bullet bulletScript = bullet.GetComponent<Bullet>();
             bulletScript.SetDamage(damage);
-            bulletScript.SetPierceCount(playerStats.PierceCount);
+            bulletScript.SetPierceCount(pierceCount);
             bulletScript.SetExplosion(playerStats.ExplosionDamage, ObjPoolManager);
             if (equippedWeapon != null)
                 bulletScript.SetTravelDistance(equippedWeapon.ProjectileRange);

@@ -114,14 +114,20 @@ public class StoreUI : MonoBehaviour
             return;
         }
 
+        bool completed = GameProgress.IsUpgradeComplete(selectedUpgrade);
         if (recentStateHeading != null) recentStateHeading.text = statHeading;
-        upgradeStateText.gameObject.SetActive(true);
+        upgradeStateText.gameObject.SetActive(!completed);
         float current = GameProgress.GetWeaponStat(selectedUpgrade.Type, baseStats.GetStat(selectedUpgrade.Type), selectedUpgrade.TargetWeapon);
         recentStateText.text = current.ToString("0.##");
         upgradeStateText.text = (current + selectedUpgrade.IncreasePerLevel).ToString("0.##");
-        spentGoldText.text = $"{selectedUpgrade.Cost:N0} G";
+        spentGoldText.text = completed ? string.Empty : $"{selectedUpgrade.Cost:N0} G";
         if (buttonText != null)
-            buttonText.text = GameProgress.OwnsWeapon(selectedUpgrade.TargetWeapon) ? upgradeButtonLabel : "무기 구매 필요";
+        {
+            if (completed)
+                buttonText.text = "강화 완료";
+            else
+                buttonText.text = GameProgress.OwnsWeapon(selectedUpgrade.TargetWeapon) ? upgradeButtonLabel : "무기 구매 필요";
+        }
         upgradeButton.interactable = GameProgress.CanBuyUpgrade(selectedUpgrade);
     }
 

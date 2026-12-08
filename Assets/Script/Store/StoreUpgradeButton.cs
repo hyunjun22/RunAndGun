@@ -5,28 +5,33 @@ public class StoreUpgradeButton : MonoBehaviour
 {
     [SerializeField] StoreUpgradeData upgradeData;
     [SerializeField] UnityEngine.UI.Image equippedBorder;
+    [SerializeField] TMPro.TMP_Text priceLabel;
     [SerializeField] int categoryIndex = -1;
 
     void OnEnable()
     {
         GetComponent<UnityEngine.UI.Button>().onClick.AddListener(ShowDescription);
-        if (equippedBorder == null)
+        if (equippedBorder == null && priceLabel == null)
             return;
 
-        GameProgress.GoldChanged += RefreshEquippedBorder;
-        RefreshEquippedBorder(GameProgress.Gold);
+        GameProgress.GoldChanged += RefreshStatus;
+        RefreshStatus(GameProgress.Gold);
     }
 
     void OnDisable()
     {
         GetComponent<UnityEngine.UI.Button>().onClick.RemoveListener(ShowDescription);
-        GameProgress.GoldChanged -= RefreshEquippedBorder;
+        GameProgress.GoldChanged -= RefreshStatus;
     }
 
-    void RefreshEquippedBorder(int _)
+    void RefreshStatus(int _)
     {
-        equippedBorder.enabled = upgradeData is WeaponUpgradeData weapon &&
-            GameProgress.EquippedWeaponId == weapon.Id;
+        if (equippedBorder != null)
+            equippedBorder.enabled = upgradeData is WeaponUpgradeData weapon &&
+                GameProgress.EquippedWeaponId == weapon.Id;
+
+        if (priceLabel != null && upgradeData != null)
+            priceLabel.text = GameProgress.IsUpgradeComplete(upgradeData) ? "강화 완료" : $"{upgradeData.Cost:N0} G";
     }
 
     void ShowDescription()

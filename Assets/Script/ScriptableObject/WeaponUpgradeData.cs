@@ -9,6 +9,7 @@ public sealed class WeaponUpgradeData : StoreUpgradeData
     [SerializeField] Vector2 muzzleOffset;
     [SerializeField, Min(1)] int projectilesPerShot = 1;
     [SerializeField, Range(0f, 180f)] float volleySpread;
+    [SerializeField, Range(0f, 1f)] float pelletScatter;
     [SerializeField, Range(0f, 180f)] float aimSpread;
     [SerializeField, Min(.01f)] float attackRateMultiplier = 1f;
     [SerializeField, Min(.01f)] float projectileSpeedMultiplier = 1f;
@@ -20,6 +21,7 @@ public sealed class WeaponUpgradeData : StoreUpgradeData
     public Vector2 MuzzleOffset => muzzleOffset;
     public int ProjectilesPerShot => projectilesPerShot;
     public float VolleySpread => volleySpread;
+    public float PelletScatter => pelletScatter;
     public float AimSpread => aimSpread;
     public float AttackRateMultiplier => attackRateMultiplier;
     public float ProjectileSpeedMultiplier => projectileSpeedMultiplier;
