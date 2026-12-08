@@ -2,7 +2,16 @@ using UnityEngine;
 
 public class StoreUI : MonoBehaviour
 {
+    [System.Serializable]
+    sealed class Category
+    {
+        public GameObject options;
+        public GameObject highlight;
+    }
+
     [SerializeField] PlayerBaseStats baseStats;
+    [SerializeField] Category[] categories = System.Array.Empty<Category>();
+    [SerializeField] UnityEngine.UI.Button firstCategoryButton;
     [SerializeField] GameObject descriptionPanel;
     [SerializeField] UnityEngine.UI.Button upgradeButton;
     [SerializeField] UnityEngine.UI.Button cancelButton;
@@ -37,7 +46,9 @@ public class StoreUI : MonoBehaviour
     void OnEnable()
     {
         GameProgress.GoldChanged += OnGoldChanged;
-        CloseDescription();
+        SelectCategory(0);
+        if (firstCategoryButton != null && UnityEngine.EventSystems.EventSystem.current != null)
+            UnityEngine.EventSystems.EventSystem.current.SetSelectedGameObject(firstCategoryButton.gameObject);
     }
 
     void OnDisable()
@@ -58,6 +69,17 @@ public class StoreUI : MonoBehaviour
         selectedUpgrade = data;
         RefreshDescription();
         descriptionPanel.SetActive(true);
+    }
+
+    public void SelectCategory(int index)
+    {
+        CloseDescription();
+        for (int i = 0; i < categories.Length; i++)
+        {
+            bool selected = i == index;
+            categories[i].options.SetActive(selected);
+            categories[i].highlight.SetActive(selected);
+        }
     }
 
     public void CloseDescription()

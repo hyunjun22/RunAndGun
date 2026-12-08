@@ -22,6 +22,7 @@ public class StageSelectUI : MonoBehaviour
 
     [Header("Store")]
     [SerializeField] GameObject storePanel;
+    [SerializeField] Button storeButton;
 
     [Header("Gold")]
     [SerializeField] Text goldText;
@@ -69,8 +70,11 @@ public class StageSelectUI : MonoBehaviour
 
     public void CloseStore()
     {
+        bool wasOpen = storePanel != null && storePanel.activeSelf;
         if (storePanel != null) storePanel.SetActive(false);
         if (goldText != null && stageGoldText != null) goldText.gameObject.SetActive(false);
+        if (wasOpen && storeButton != null && EventSystem.current != null)
+            EventSystem.current.SetSelectedGameObject(storeButton.gameObject);
     }
 
     public void ReturnToTitle()

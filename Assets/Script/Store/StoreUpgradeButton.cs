@@ -5,6 +5,7 @@ public class StoreUpgradeButton : MonoBehaviour
 {
     [SerializeField] StoreUpgradeData upgradeData;
     [SerializeField] UnityEngine.UI.Image equippedBorder;
+    [SerializeField] int categoryIndex = -1;
 
     void OnEnable()
     {
@@ -31,6 +32,9 @@ public class StoreUpgradeButton : MonoBehaviour
     void ShowDescription()
     {
         var store = GetComponentInParent<StoreUI>();
-        if (store != null) store.ShowUpgrade(upgradeData);
+        if (store == null) return;
+
+        if (categoryIndex >= 0) store.SelectCategory(categoryIndex);
+        store.ShowUpgrade(upgradeData);
     }
 }
